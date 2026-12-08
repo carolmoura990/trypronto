@@ -3,7 +3,7 @@ import Link from 'next/link'
 // Rendered for unmatched routes and explicit notFound() calls. Deliberately
 // dependency-free (no next-intl, no data fetching) so it renders even when the
 // thing that broke is the app's i18n or data layer. It still mounts inside the
-// root layout, which is hardened to never throw. (issue #15)
+// root layout. (issue #15)
 export default function NotFound() {
   return (
     <main
