@@ -249,6 +249,27 @@ Clients link via `/link +12345678900` in the bot.
 
 ## Deployment
 
+### Vercel
+
+Pronto runs on Vercel with Git integration; the Vercel CLI is not required.
+
+1. Push the repository to GitHub and import it in the Vercel dashboard.
+2. Add these environment variables in **Project Settings → Environment Variables**:
+   - `NEXT_PUBLIC_DEPLOYMENT_MODE=selfhosted`
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `NEXT_PUBLIC_SITE_URL=https://<your-vercel-or-custom-domain>`
+   - `NEXT_PUBLIC_APP_URL=https://<your-vercel-or-custom-domain>`
+   - `CRON_SECRET`
+   - `INTERNAL_API_SECRET`
+   - `TELEGRAM_WEBHOOK_SECRET`
+3. Apply every SQL migration in `supabase/migrations/` through the Supabase SQL Editor before the first production deployment, in numeric order. Vercel does not run Docker's migration container.
+4. Deploy with Vercel's Git integration. Keep Production, Preview, and Development environment values separated when using different Supabase projects.
+5. Configure Supabase Auth redirect URLs for both `https://<domain>/auth/callback` and `http://localhost:3000/auth/callback` for local development.
+
+`vercel.json` registers `/api/cron/notify` every 15 minutes in UTC. Vercel adds the scheduled request identity used by the route; no external cron service or secret header is required for the built-in schedule.
+
 ### VPS / Server
 
 ```bash

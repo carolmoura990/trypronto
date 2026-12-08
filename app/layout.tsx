@@ -12,6 +12,11 @@ const FALLBACK_MESSAGES = enMessages as Awaited<ReturnType<typeof getMessages>>
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    (process.env.NEXT_PUBLIC_APP_URL ??
+      process.env.NEXT_PUBLIC_SITE_URL ??
+      'https://trypronto.app').replace(/\/$/, '')
+  ),
   title: 'Pronto — Business Management for Service SMBs',
   description:
     'Self-hosted POS, CRM, Inventory & Omnichannel Notifications. Your data, your server. Zero commission. One command install.',
@@ -42,11 +47,11 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    images: [{ url: 'https://trypronto.app/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['https://trypronto.app/og-image.png'],
+    images: ['/og-image.png'],
   },
 }
 

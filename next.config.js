@@ -40,13 +40,19 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? ''
 const appHost = appUrl ? appUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : null
 const allowedOrigins = ['localhost:3000', '*.trypronto.app']
+// Vercel preview deployments use a generated *.vercel.app origin.
+if (process.env.VERCEL === '1') {
+  allowedOrigins.push('*.vercel.app')
+}
 if (appHost && !allowedOrigins.includes(appHost)) {
   allowedOrigins.push(appHost)
 }
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone', // required for Docker multi-stage build
+  // Docker's runner uses Next's standalone server. Vercel should receive the
+  // framework-native build, so only keep standalone output outside Vercel.
+  ...(process.env.VERCEL === '1' ? {} : { output: 'standalone' }),
   agentRules: false, // repo has no CLAUDE.md convention; don't let Next scaffold one
   experimental: {
     serverActions: {

@@ -61,8 +61,10 @@ export async function GET(req: NextRequest) {
   // Используйте pg_cron или cron-job.org с заголовком Authorization.
   const authHeader = req.headers.get('authorization') ?? ''
   const secret = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null
+  const vercelCron = req.headers.get('user-agent')?.startsWith('vercel-cron/') === true &&
+    req.headers.has('x-vercel-cron-schedule')
 
-  if (!secret || secret !== process.env.CRON_SECRET) {
+  if (!vercelCron && (!secret || secret !== process.env.CRON_SECRET)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 
